@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-pink: #ff1493;
+            --soft-pink: #ff69b4;
+            --light-pink: #ffb6c1;
+            --pale-pink: #ffc0cb;
+            --deep-pink: #c71585;
+            --white-pink: rgba(255, 255, 255, 0.9);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 25%, #fecfef 75%, #ff9a9e 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Enhanced floating hearts with better animation */
+        .love-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            animation: floatingHearts 15s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        .floating-heart:nth-child(1) { left: 5%; animation-delay: -1s; font-size: 24px; color: rgba(255, 20, 147, 0.6); }
+        .floating-heart:nth-child(2) { left: 15%; animation-delay: -3s; font-size: 20px; color: rgba(255, 105, 180, 0.7); }
+        .floating-heart:nth-child(3) { left: 25%; animation-delay: -5s; font-size: 28px; color: rgba(255, 182, 193, 0.5); }
+        .floating-heart:nth-child(4) { left: 35%; animation-delay: -7s; font-size: 22px; color: rgba(255, 20, 147, 0.8); }
+        .floating-heart:nth-child(5) { left: 45%; animation-delay: -9s; font-size: 26px; color: rgba(255, 105, 180, 0.6); }
+        .floating-heart:nth-child(6) { left: 55%; animation-delay: -2s; font-size: 18px; color: rgba(255, 182, 193, 0.7); }
+        .floating-heart:nth-child(7) { left: 65%; animation-delay: -4s; font-size: 30px; color: rgba(255, 20, 147, 0.5); }
+        .floating-heart:nth-child(8) { left: 75%; animation-delay: -6s; font-size: 24px; color: rgba(255, 105, 180, 0.8); }
+        .floating-heart:nth-child(9) { left: 85%; animation-delay: -8s; font-size: 20px; color: rgba(255, 182, 193, 0.6); }
+        .floating-heart:nth-child(10) { left: 95%; animation-delay: -10s; font-size: 22px; color: rgba(255, 20, 147, 0.7); }
+        
+        @keyframes floatingHearts {
+            0% { 
+                transform: translateY(110vh) scale(0) rotate(0deg); 
+                opacity: 0; 
+            }
+            5% { 
+                opacity: 1; 
+                transform: translateY(100vh) scale(1) rotate(0deg); 
+            }
+            50% { 
+                opacity: 0.8; 
+                transform: translateY(50vh) scale(1.2) rotate(180deg); 
+            }
+            95% { 
+                opacity: 0.3; 
+                transform: translateY(-5vh) scale(0.8) rotate(350deg); 
+            }
+            100% { 
+                transform: translateY(-10vh) scale(0) rotate(360deg); 
+                opacity: 0; 
+            }
+        }
+        
+        /* Enhanced sparkle particles */
+        .sparkle-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--soft-pink);
+            border-radius: 50%;
+            animation: sparkleFloat 8s linear infinite;
+            box-shadow: 0 0 6px var(--soft-pink);
+        }
+        
+        .sparkle-particle:nth-child(11) { left: 10%; animation-delay: -1s; }
+        .sparkle-particle:nth-child(12) { left: 30%; animation-delay: -2s; }
+        .sparkle-particle:nth-child(13) { left: 50%; animation-delay: -3s; }
+        .sparkle-particle:nth-child(14) { left: 70%; animation-delay: -4s; }
+        .sparkle-particle:nth-child(15) { left: 90%; animation-delay: -5s; }
+        
+        @keyframes sparkleFloat {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) scale(1);
+            }
+            90% {
+                opacity: 1;
+                transform: translateY(10vh) scale(1);
+            }
+            100% {
+                transform: translateY(0vh) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        /* Container with better centering */
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Enhanced main card */
+        .love-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 
+                0 25px 50px rgba(255, 20, 147, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3),
+                0 0 0 1px rgba(255, 182, 193, 0.2);
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            animation: cardBreath 6s ease-in-out infinite;
+            transform-origin: center;
+        }
+        
+        @keyframes cardBreath {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 
+                    0 25px 50px rgba(255, 20, 147, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+                    0 0 0 1px rgba(255, 182, 193, 0.2);
+            }
+            50% { 
+                transform: scale(1.02);
+                box-shadow: 
+                    0 30px 60px rgba(255, 20, 147, 0.4),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+                    0 0 0 1px rgba(255, 182, 193, 0.3);
+            }
+        }
+        
+        /* Animated border with smooth rotation */
+        .love-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                var(--primary-pink) 90deg,
+                var(--soft-pink) 180deg,
+                var(--light-pink) 270deg,
+                transparent 360deg
+            );
+            border-radius: 32px;
+            animation: smoothRotate 8s linear infinite;
+            z-index: -1;
+            opacity: 0.7;
+        }
+        
+        @keyframes smoothRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Typography improvements */
+        .main-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary-pink), var(--soft-pink), var(--primary-pink));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%;
+            animation: textShimmer 4s ease-in-out infinite;
+            margin-bottom: 15px;
+            position: relative;
+            line-height: 1.2;
+        }
+        
+        @keyframes textShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--deep-pink);
+            margin-bottom: 35px;
+            line-height: 1.7;
+            font-weight: 400;
+            text-shadow: 0 1px 3px rgba(255, 255, 255, 0.5);
+            opacity: 0.95;
+        }
+        
+        /* Enhanced buttons with better animations */
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        
+        .love-btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            text-transform: none;
+            letter-spacing: 0.5px;
+            font-family: 'Poppins', sans-serif;
+            border: 2px solid transparent;
+        }
+        
+        .yes-btn {
+            background: linear-gradient(135deg, var(--primary-pink), var(--soft-pink));
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.4);
+            animation: yesGlow 3s ease-in-out infinite alternate;
+        }
+        
+        .yes-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+        
+        .yes-btn:hover::before {
+            left: 100%;
+        }
+        
+        .yes-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(255, 20, 147, 0.6);
+        }
+        
+        @keyframes yesGlow {
+            0% {
+                box-shadow: 0 8px 25px rgba(255, 20, 147, 0.4);
+            }
+            100% {
+                box-shadow: 0 8px 25px rgba(255, 20, 147, 0.6), 0 0 20px rgba(255, 105, 180, 0.4);
+            }
+        }
+        
+        .no-btn {
+            background: linear-gradient(135deg, var(--light-pink), var(--pale-pink));
+            color: var(--deep-pink);
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .no-btn:hover {
+            animation: playfulDodge 0.6s ease-in-out;
+        }
+        
+        @keyframes playfulDodge {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-12px) rotate(-8deg) scale(0.95); }
+            75% { transform: translateX(12px) rotate(8deg) scale(0.95); }
+        }
+        
+        /* Enhanced interactive hearts */
+        .click-heart {
+            position: absolute;
+            pointer-events: none;
+            animation: heartPop 2.5s ease-out forwards;
+            z-index: 1000;
+            font-size: 20px;
+        }
+        
+        @keyframes heartPop {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+            }
+            15% {
+                transform: translate(-50%, -50%) scale(1.3) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5) rotate(360deg) translateY(-100px);
+            }
+        }
+        
+        /* Love confetti with variety */
+        .love-confetti {
+            position: absolute;
+            pointer-events: none;
+            animation: confettiCelebrate 5s ease-out forwards;
+            z-index: 999;
+        }
+        
+        @keyframes confettiCelebrate {
+            0% {
+                transform: translateY(-100vh) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg) scale(0.3);
+                opacity: 0;
+            }
+        }
+        
+        /* Message styling */
+        .love-message {
+            margin-top: 25px;
+            padding: 20px 25px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            color: var(--deep-pink);
+            font-size: 1.05rem;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: messageSlide 0.6s ease-out forwards;
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.2);
+            line-height: 1.5;
+        }
+        
+        @keyframes messageSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        /* Counter styling */
+        .attempt-counter {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            padding: 15px 20px;
+            border-radius: 20px;
+            color: var(--deep-pink);
+            font-weight: 600;
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.2);
+            z-index: 100;
+            font-size: 0.9rem;
+        }
+        
+        /* Mouse trail sparkles */
+        .trail-sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--soft-pink);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: trailFade 2s ease-out forwards;
+            z-index: 1000;
+            box-shadow: 0 0 8px var(--soft-pink);
+        }
+        
+        @keyframes trailFade {
+            0% {
+                opacity: 1;
+                transform: scale(0);
+            }
+            20% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0) rotate(180deg);
+            }
+        }
+        
+        /* Success state */
+        .success-state .love-card {
+            background: rgba(255, 255, 255, 0.3);
+            animation: successPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes successPulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 25px 50px rgba(255, 20, 147, 0.4);
+            }
+            50% { 
+                transform: scale(1.05);
+                box-shadow: 0 35px 70px rgba(255, 20, 147, 0.6);
+            }
+        }
+        
+        /* Seasonal particles */
+        .seasonal-particle {
+            position: absolute;
+            pointer-events: none;
+            animation: seasonalFloat 12s linear infinite;
+        }
+        
+        @keyframes seasonalFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Progressive blur effect for difficulty */
+        .elusive-mode .no-btn {
+            filter: blur(1px);
+            transition: all 0.3s ease;
+        }
+        
+        .elusive-mode .no-btn:hover {
+            filter: blur(0px);
+        }
+        
+        /* Success celebration overlay */
+        .celebration-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            background: radial-gradient(circle at center, rgba(255, 20, 147, 0.1), transparent 70%);
+            opacity: 0;
+            animation: celebrationPulse 3s ease-out forwards;
+        }
+        
+        @keyframes celebrationPulse {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1);
+            }
+        }
+        
+        /* Typing indicator for messages */
+        .typing-indicator {
+            display: inline-block;
+            animation: typingDots 1.5s infinite;
+        }
+        
+        .typing-indicator::after {
+            content: '...';
+            animation: typingAnimation 1.5s infinite;
+        }
+        
+        @keyframes typingAnimation {
+            0% { content: '.'; }
+            33% { content: '..'; }
+            66% { content: '...'; }
+        }
+        
+        /* Mood-based color shifts */
+        .mood-hopeful .love-card {
+            animation: hopefulGlow 4s ease-in-out infinite alternate;
+        }
+        
+        .mood-persistent .love-card {
+            animation: persistentPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes hopefulGlow {
+            0% {
+                box-shadow: 0 25px 50px rgba(255, 20, 147, 0.3);
+            }
+            100% {
+                box-shadow: 0 30px 60px rgba(255, 105, 180, 0.5);
+            }
+        }
+        
+        @keyframes persistentPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.01);
+            }
+        }
+        
+        /* Interactive elements */
+        .interactive-element {
+            position: absolute;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .interactive-element:hover {
+            transform: scale(1.2);
+        }
+        
+        /* Progress ring around the card */
+        .progress-ring {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 35px;
+            border: 3px solid transparent;
+            border-top-color: var(--soft-pink);
+            opacity: 0;
+            animation: progressRing 3s linear infinite;
+        }
+        
+        .show-progress .progress-ring {
+            opacity: 0.6;
+        }
+        
+        @keyframes progressRing {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* Weather-based decorations */
+        .weather-sunny::before {
+            content: '☀️';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            animation: sunRotate 10s linear infinite;
+        }
+        
+        .weather-cloudy::before {
+            content: '☁️';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            animation: cloudFloat 8s ease-in-out infinite;
+        }
+        
+        .weather-evening::before {
+            content: '🌙';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            animation: moonGlow 6s ease-in-out infinite alternate;
+        }
+        
+        @keyframes sunRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes cloudFloat {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+        }
+        
+        @keyframes moonGlow {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5)); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .love-card {
+                padding: 35px 25px;
+                margin: 10px;
+                max-width: 95%;
+            }
+            
+            .main-title {
+                font-size: 3rem;
+                line-height: 1.1;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+                margin-bottom: 25px;
+            }
+            
+            .button-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .love-btn {
+                width: 200px;
+                padding: 14px 28px;
+                font-size: 1rem;
+            }
+            
+            .attempt-counter {
+                top: 15px;
+                right: 15px;
+                padding: 12px 16px;
+                font-size: 0.8rem;
+            }
+            
+            .floating-heart {
+                font-size: 16px !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .love-card {
+                padding: 25px 20px;
+            }
+            
+            .subtitle {
+                font-size: 0.95rem;
+            }
+            
+            .love-btn {
+                width: 180px;
+                padding: 12px 24px;
+            }
+        }
+        
+        @media (min-width: 1200px) {
+            .love-card {
+                max-width: 550px;
+                padding: 60px 50px;
+            }
+            
+            .main-title {
+                font-size: 4.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Enhanced love background -->
+    <div class="love-bg">
+        <div class="floating-heart">💕</div>
+        <div class="floating-heart">💖</div>
+        <div class="floating-heart">💗</div>
+        <div class="floating-heart">💓</div>
+        <div class="floating-heart">💕</div>
+        <div class="floating-heart">💖</div>
+        <div class="floating-heart">💗</div>
+        <div class="floating-heart">💓</div>
+        <div class="floating-heart">💕</div>
+        <div class="floating-heart">💖</div>
+        <div class="sparkle-particle"></div>
+        <div class="sparkle-particle"></div>
+        <div class="sparkle-particle"></div>
+        <div class="sparkle-particle"></div>
+        <div class="sparkle-particle"></div>
+    </div>
+    
+    <!-- Attempt counter -->
+    <div class="attempt-counter">
+        ✨ Tries: <span id="attemptCount">1</span>
+    </div>
+    
+    <div class="container">
+        <div class="love-card" id="loveCard">
+            <div class="progress-ring"></div>
+            
+            <h1 class="main-title">Care to join me?</h1>
+            <p class="subtitle">I know this perfect little café where time seems to slow down ☕<br>Would you like to discover it together? ✨</p>
+            
+            <div class="button-container">
+                <button class="love-btn yes-btn" onclick="handleYes()">I'd love to! 💕</button>
+                <button class="love-btn no-btn" id="noBtn" onclick="handleNo()">Maybe another time...</button>
+            </div>
+            
+            <div id="messageContainer"></div>
+        </div>
+        
+        <!-- Interactive elements -->
+        <div class="interactive-element" style="top: 10%; left: 5%; font-size: 1.5rem;" onclick="createSurpriseEffect()">🌸</div>
+        <div class="interactive-element" style="bottom: 15%; right: 10%; font-size: 1.8rem;" onclick="createSurpriseEffect()">✨</div>
+        <div class="interactive-element" style="top: 20%; right: 8%; font-size: 1.6rem;" onclick="createSurpriseEffect()">🦋</div>
+    </div>
+
+    <script>
+        let attemptCount = 1;
+        let noClickCount = 0;
+        let mood = 'hopeful'; // hopeful, persistent, determined
+        
+        const sweetMessages = [
+            "Come on, it'll be fun! Just coffee and great conversation ☕",
+            "I promise I'm excellent company! 😊",
+            "What if I told you they have the best pastries in town? 🥐",
+            "I know you're curious about that place I mentioned... 🌟",
+            "Pretty please? I'll even let you pick the music 🎵",
+            "I have a feeling we'd have amazing conversations ✨",
+            "Just one afternoon? The weather's perfect for it 🌸",
+            "I promise no awkward silences - I'm great at small talk! 😄",
+            "Think of it as an adventure waiting to happen 🗺️",
+            "I'll bring my best stories and terrible jokes 📚",
+            "Life's too short for maybe-next-times, don't you think? 🌈"
+        ];
+
+        // Advanced mood system
+        function updateMood() {
+            const card = document.getElementById('loveCard');
+            card.classList.remove('mood-hopeful', 'mood-persistent', 'mood-determined');
+            
+            if (noClickCount < 3) {
+                mood = 'hopeful';
+                card.classList.add('mood-hopeful');
+            } else if (noClickCount < 8) {
+                mood = 'persistent';
+                card.classList.add('mood-persistent');
+                card.classList.add('show-progress');
+            } else {
+                mood = 'determined';
+                card.classList.add('elusive-mode');
+            }
+        }
+
+        // Weather detection and theming
+        function applyWeatherTheme() {
+            const hour = new Date().getHours();
+            const card = document.getElementById('loveCard');
+            
+            card.classList.remove('weather-sunny', 'weather-cloudy', 'weather-evening');
+            
+            if (hour >= 6 && hour < 12) {
+                card.classList.add('weather-sunny');
+            } else if (hour >= 12 && hour < 18) {
+                card.classList.add('weather-cloudy');
+            } else {
+                card.classList.add('weather-evening');
+            }
+        }
+
+        // Seasonal particles
+        function createSeasonalParticles() {
+            const season = Math.floor((new Date().getMonth() + 1) / 3);
+            const seasonalEmojis = {
+                0: ['❄️', '⭐', '✨'], // Winter
+                1: ['🌸', '🌺', '🌷'], // Spring
+                2: ['🌞', '🌻', '🦋'], // Summer
+                3: ['🍂', '🍁', '🌰']  // Fall
+            };
+            
+            const emojis = seasonalEmojis[season] || seasonalEmojis[1];
+            
+            for (let i = 0; i < 3; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'seasonal-particle';
+                particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.fontSize = (Math.random() * 10 + 15) + 'px';
+                particle.style.animationDelay = Math.random() * 12 + 's';
+                document.querySelector('.love-bg').appendChild(particle);
+                
+                setTimeout(() => {
+                    if (particle.parentNode) particle.parentNode.removeChild(particle);
+                }, 12000);
+            }
+        }
+
+        // Interactive surprise effects
+        function createSurpriseEffect() {
+            const surprises = [
+                "You found a hidden surprise! 🎁",
+                "Curiosity is such an attractive quality! ✨",
+                "I love someone who explores! 🗺️",
+                "You're already making this more fun! 🎈"
+            ];
+            
+            showMessage(surprises[Math.floor(Math.random() * surprises.length)]);
+            
+            // Create mini celebration
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createClickHeart(
+                        Math.random() * window.innerWidth,
+                        Math.random() * window.innerHeight
+                    );
+                }, i * 100);
+            }
+        }
+
+        // Advanced typing effect for messages
+        function typeMessage(element, text, speed = 50) {
+            element.innerHTML = '';
+            let i = 0;
+            
+            function typeChar() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typeChar, speed);
+                } else {
+                    // Add a subtle pulse when typing is complete
+                    element.style.animation = 'messagePulse 0.5s ease-out';
+                }
+            }
+            
+            typeChar();
+        }
+
+        // Enhanced message showing with typing effect
+        function showMessage(message, isSuccess = false, useTyping = false) {
+            const messageContainer = document.getElementById('messageContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'love-message';
+            
+            if (isSuccess) {
+                messageDiv.style.background = 'linear-gradient(135deg, rgba(255, 20, 147, 0.3), rgba(255, 105, 180, 0.3))';
+                messageDiv.style.border = '2px solid rgba(255, 20, 147, 0.5)';
+                messageDiv.style.color = '#ffffff';
+                messageDiv.style.textShadow = '1px 1px 2px rgba(0, 0, 0, 0.3)';
+            }
+            
+            messageContainer.innerHTML = '';
+            messageContainer.appendChild(messageDiv);
+            
+            if (useTyping && message.length < 100) {
+                typeMessage(messageDiv, message);
+            } else {
+                messageDiv.innerHTML = message;
+            }
+            
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.style.opacity = '0';
+                    messageDiv.style.transform = 'translateY(-10px) scale(0.95)';
+                    setTimeout(() => {
+                        if (messageDiv.parentNode) messageContainer.removeChild(messageDiv);
+                    }, 600);
+                }
+            }, 4500);
+        }
+
+        // Smart message selection based on attempt count and mood
+        function getSmartMessage() {
+            if (noClickCount === 0) return sweetMessages[0];
+            if (noClickCount >= sweetMessages.length) {
+                return sweetMessages[sweetMessages.length - 1];
+            }
+            return sweetMessages[noClickCount];
+        }
+
+        // Create celebration overlay
+        function createCelebrationOverlay() {
+            const overlay = document.createElement('div');
+            overlay.className = 'celebration-overlay';
+            document.body.appendChild(overlay);
+            
+            setTimeout(() => {
+                if (overlay.parentNode) document.body.removeChild(overlay);
+            }, 3000);
+        }
+
+        function updateCounter() {
+            document.getElementById('attemptCount').textContent = attemptCount;
+            updateMood();
+        }
+
+        function createClickHeart(x, y) {
+            const hearts = ['💕', '💖', '💗', '💓', '✨'];
+            const heart = document.createElement('div');
+            heart.className = 'click-heart';
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            heart.style.color = `hsl(${320 + Math.random() * 40}, 80%, 65%)`;
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                if (heart.parentNode) document.body.removeChild(heart);
+            }, 2500);
+        }
+
+        function createLoveConfetti() {
+            const items = ['💕', '💖', '💗', '💓', '✨', '🌸', '🌺', '🎉'];
+            const colors = ['#ff1493', '#ff69b4', '#ffb6c1', '#ffc0cb'];
+            
+            for (let i = 0; i < 80; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'love-confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.animationDuration = (Math.random() * 2 + 4) + 's';
+                
+                if (Math.random() > 0.6) {
+                    confetti.textContent = items[Math.floor(Math.random() * items.length)];
+                    confetti.style.fontSize = (Math.random() * 8 + 12) + 'px';
+                } else {
+                    confetti.style.width = (Math.random() * 6 + 4) + 'px';
+                    confetti.style.height = confetti.style.width;
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = '50%';
+                }
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    if (confetti.parentNode) document.body.removeChild(confetti);
+                }, 5000);
+            }
+        }
+
+        function handleYes() {
+            createLoveConfetti();
+            createCelebrationOverlay();
+            document.getElementById('loveCard').classList.add('success-state');
+            
+            showMessage("Yay! 🎉 I'm so excited! I'll text you the details soon. This is going to be wonderful! ✨💕", true, true);
+            
+            // Create celebration hearts
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    createClickHeart(
+                        Math.random() * window.innerWidth,
+                        Math.random() * window.innerHeight
+                    );
+                }, i * 150);
+            }
+            
+            // Update content
+            setTimeout(() => {
+                document.querySelector('.main-title').textContent = "It's a date! 💕";
+                document.querySelector('.subtitle').innerHTML = "I can't wait to share that perfect little café with you! ☕<br>Get ready for great conversations and even better company! ✨";
+                document.querySelector('.button-container').innerHTML = '<button class="love-btn yes-btn" onclick="location.reload()">Ask me again! 😊</button>';
+            }, 2000);
+        }
+
+        function handleNo() {
+            noClickCount++;
+            attemptCount++;
+            updateCounter();
+            
+            const noBtn = document.getElementById('noBtn');
+            
+            // Make button smaller and more elusive
+            const scale = Math.max(0.75, 1 - (noClickCount * 0.04));
+            noBtn.style.transform = `scale(${scale})`;
+            
+            // Change button text occasionally
+            if (noClickCount > 4 && Math.random() > 0.7) {
+                const playfulTexts = ["Still no? 🥺", "Come on... 😊", "Please? ✨", "Just coffee? ☕"];
+                noBtn.textContent = playfulTexts[Math.floor(Math.random() * playfulTexts.length)];
+            }
+            
+            // Show smart message with typing effect for shorter messages
+            const message = getSmartMessage();
+            showMessage(message, false, message.length < 80);
+            
+            // Create a small heart anyway
+            createClickHeart(
+                Math.random() * window.innerWidth,
+                Math.random() * window.innerHeight
+            );
+            
+            // Advanced elusiveness after many attempts
+            if (noClickCount > 6) {
+                makeButtonMoreElusive();
+            }
+            
+            // Special persistence messages
+            if (noClickCount === 10) {
+                setTimeout(() => {
+                    showMessage("Wow, you're really committed to this! I admire that dedication! 😄✨", false, true);
+                }, 2000);
+            }
+        }
+
+        // Progressive button elusiveness
+        function makeButtonMoreElusive() {
+            const noBtn = document.getElementById('noBtn');
+            
+            if (noClickCount > 6) {
+                noBtn.style.position = 'relative';
+                
+                const moveButton = () => {
+                    const directions = [
+                        'translate(40px, 0)',
+                        'translate(-40px, 0)', 
+                        'translate(0, -25px)',
+                        'translate(0, 25px)',
+                        'translate(30px, -20px)',
+                        'translate(-30px, 20px)'
+                    ];
+                    const randomDirection = directions[Math.floor(Math.random() * directions.length)];
+                    const currentScale = Math.max(0.75, 1 - (noClickCount * 0.04));
+                    noBtn.style.transform = `${randomDirection} scale(${currentScale})`;
+                };
+                
+                noBtn.addEventListener('mouseenter', moveButton);
+                noBtn.addEventListener('focus', moveButton);
+                
+                noBtn.addEventListener('mouseleave', () => {
+                    const currentScale = Math.max(0.75, 1 - (noClickCount * 0.04));
+                    noBtn.style.transform = `scale(${currentScale})`;
+                });
+            }
+        }
+            const colors = ['#ff1493', '#ff69b4', '#ffb6c1', '#ffc0cb'];
+            
+        for (let i = 0; i < 80; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'love-confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.animationDelay = Math.random() * 2 + 's';
+            confetti.style.animationDuration = (Math.random() * 2 + 4) + 's';
+            
+            if (Math.random() > 0.6) {
+                confetti.textContent = items[Math.floor(Math.random() * items.length)];
+                confetti.style.fontSize = (Math.random() * 8 + 12) + 'px';
+            } else {
+                confetti.style.width = (Math.random() * 6 + 4) + 'px';
+                confetti.style.height = confetti.style.width;
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+            }
+            
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => {
+                if (confetti.parentNode) document.body.removeChild(confetti);
+            }, 5000);
+        }
+
+        function showMessage(message, isSuccess = false) {
+            const messageContainer = document.getElementById('messageContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'love-message';
+            messageDiv.innerHTML = message;
+            
+            if (isSuccess) {
+                messageDiv.style.background = 'linear-gradient(135deg, rgba(255, 20, 147, 0.3), rgba(255, 105, 180, 0.3))';
+                messageDiv.style.border = '2px solid rgba(255, 20, 147, 0.5)';
+                messageDiv.style.color = '#ffffff';
+                messageDiv.style.textShadow = '1px 1px 2px rgba(0, 0, 0, 0.3)';
+            }
+            
+            messageContainer.innerHTML = '';
+            messageContainer.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.style.opacity = '0';
+                    messageDiv.style.transform = 'translateY(-10px) scale(0.95)';
+                    setTimeout(() => {
+                        if (messageDiv.parentNode) messageContainer.removeChild(messageDiv);
+                    }, 600);
+                }
+            }, 4000);
+        }
+
+        function handleYes() {
+            createLoveConfetti();
+            document.getElementById('loveCard').classList.add('success-state');
+            
+            showMessage("Yay! 🎉 I'm so excited! I'll text you the details soon. This is going to be wonderful! ✨💕", true);
+            
+            // Create celebration hearts
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    createClickHeart(
+                        Math.random() * window.innerWidth,
+                        Math.random() * window.innerHeight
+                    );
+                }, i * 150);
+            }
+            
+            // Update content
+            setTimeout(() => {
+                document.querySelector('.main-title').textContent = "It's a date! 💕";
+                document.querySelector('.subtitle').innerHTML = "I can't wait to share that perfect little café with you! ☕<br>Get ready for great conversations and even better company! ✨";
+                document.querySelector('.button-container').innerHTML = '<button class="love-btn yes-btn" onclick="location.reload()">Ask me again! 😊</button>';
+            }, 2000);
+        }
+
+        function handleNo() {
+            noClickCount++;
+            attemptCount++;
+            updateCounter();
+            
+            const noBtn = document.getElementById('noBtn');
+            
+            // Make button smaller and more elusive
+            const scale = Math.max(0.8, 1 - (noClickCount * 0.03));
+            noBtn.style.transform = `scale(${scale})`;
+            
+            // Change button text occasionally
+            if (noClickCount > 4 && Math.random() > 0.7) {
+                const playfulTexts = ["Still no? 🥺", "Come on... 😊", "Please? ✨", "Just coffee? ☕"];
+                noBtn.textContent = playfulTexts[Math.floor(Math.random() * playfulTexts.length)];
+            }
+            
+            // Show sweet message
+            const messageIndex = Math.min(noClickCount - 1, sweetMessages.length - 1);
+            showMessage(sweetMessages[messageIndex]);
+            
+            // Create a small heart anyway
+            createClickHeart(
+                Math.random() * window.innerWidth,
+                Math.random() * window.innerHeight
+            );
+            
+            // Special persistence after many attempts
+            if (noClickCount > 8) {
+                setTimeout(() => {
+                    showMessage("I admire your dedication to playing hard to get! 😏✨");
+                }, 1500);
+            }
+        }
+
+        // Enhanced mouse trail
+        let mouseTrailTimeout;
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.92) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'trail-sparkle';
+                sparkle.style.left = e.pageX + 'px';
+                sparkle.style.top = e.pageY + 'px';
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    if (sparkle.parentNode) document.body.removeChild(sparkle);
+                }, 2000);
+            }
+        });
+
+        // Add click effects anywhere
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'BUTTON') {
+                createClickHeart(e.pageX, e.pageY);
+            }
+        });
+
+        // Weather-based dynamic messages
+        function getTimeBasedMessage() {
+            const hour = new Date().getHours();
+            if (hour < 12) return "Perfect morning for a coffee date! ☕";
+            if (hour < 17) return "How about a lovely afternoon together? 🌤️";
+            return "Evening walks and deep conversations? ✨";
+        }
+
+        // Keyboard shortcuts for fun
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'y' || e.key === 'Y') {
+                handleYes();
+            }
+            if (e.key === ' ') {
+                e.preventDefault();
+                createClickHeart(
+                    Math.random() * window.innerWidth,
+                    Math.random() * window.innerHeight
+                );
+            }
+        });
+
+        // Progressive difficulty - button becomes more elusive
+        function makeButtonMoreElusive() {
+            const noBtn = document.getElementById('noBtn');
+            if (noClickCount > 5) {
+                noBtn.style.position = 'relative';
+                noBtn.addEventListener('mouseenter', () => {
+                    const directions = [
+                        'translateX(30px)',
+                        'translateX(-30px)', 
+                        'translateY(-20px)',
+                        'translateY(20px)',
+                        'translate(25px, -15px)',
+                        'translate(-25px, 15px)'
+                    ];
+                    noBtn.style.transform = directions[Math.floor(Math.random() * directions.length)] + ` scale(${Math.max(0.7, 1 - (noClickCount * 0.03))})`;
+                });
+                
+                noBtn.addEventListener('mouseleave', () => {
+                    noBtn.style.transform = `scale(${Math.max(0.7, 1 - (noClickCount * 0.03))})`;
+                });
+            }
+        }
+
+        // Motivational quotes after persistence
+        const motivationalQuotes = [
+            "You miss 100% of the shots you don't take! 🎯",
+            "Fortune favors the bold... and the persistent! 💪",
+            "I appreciate someone who knows what they want 😌",
+            "Your determination is actually quite charming! 💫",
+            "I respect your commitment to playing hard to get 😏"
+        ];
+
+        function showMotivationalQuote() {
+            if (noClickCount > 6 && Math.random() > 0.6) {
+                const quote = motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
+                setTimeout(() => showMessage(quote), 2000);
+            }
+        }
+
+        // Sound effects (visual feedback since we can't use actual audio)
+        function createSoundEffect(type) {
+            const soundEmoji = document.createElement('div');
+            soundEmoji.style.position = 'fixed';
+            soundEmoji.style.top = '50%';
+            soundEmoji.style.left = '50%';
+            soundEmoji.style.transform = 'translate(-50%, -50%)';
+            soundEmoji.style.fontSize = '2rem';
+            soundEmoji.style.zIndex = '2000';
+            soundEmoji.style.pointerEvents = 'none';
+            soundEmoji.style.animation = 'soundPop 1s ease-out forwards';
+            
+            if (type === 'yes') {
+                soundEmoji.textContent = '🎉';
+            } else {
+                soundEmoji.textContent = '💫';
+            }
+            
+            document.body.appendChild(soundEmoji);
+            setTimeout(() => {
+                if (soundEmoji.parentNode) document.body.removeChild(soundEmoji);
+            }, 1000);
+        }
+
+        // Add sound effect animation
+        const soundStyle = document.createElement('style');
+        soundStyle.textContent = `
+            @keyframes soundPop {
+                0% {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(0);
+                }
+                50% {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) scale(1.5);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(1);
+                }
+            }
+        `;
+        document.head.appendChild(soundStyle);
+
+        // Easter egg: Konami code
+        let konamiCode = [];
+        const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
+        
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.code);
+            if (konamiCode.length > konamiSequence.length) {
+                konamiCode.shift();
+            }
+            
+            if (JSON.stringify(konamiCode) === JSON.stringify(konamiSequence)) {
+                showMessage("🎮 Konami Code activated! You're clearly awesome! Let's definitely hang out! 🎯", true);
+                createLoveConfetti();
+                konamiCode = [];
+            }
+        });
+
+        // Dynamic background color based on time
+        function updateTimeBasedTheme() {
+            const hour = new Date().getHours();
+            let gradient;
+            
+            if (hour >= 5 && hour < 12) {
+                // Morning - softer pinks
+                gradient = 'linear-gradient(135deg, #ffb3ba 0%, #ffd1dc 25%, #ffd1dc 75%, #ffb3ba 100%)';
+            } else if (hour >= 12 && hour < 17) {
+                // Afternoon - warmer pinks
+                gradient = 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 25%, #fecfef 75%, #ff9a9e 100%)';
+            } else {
+                // Evening - deeper pinks
+                gradient = 'linear-gradient(135deg, #f093fb 0%, #f5576c 25%, #f5576c 75%, #f093fb 100%)';
+            }
+            
+            document.body.style.background = gradient;
+        }
+
+        // Initialize with enhanced features
+        window.addEventListener('load', () => {
+            updateTimeBasedTheme();
+            
+            setTimeout(() => {
+                showMessage(getTimeBasedMessage());
+            }, 1000);
+            
+            // Update theme every hour
+            setInterval(updateTimeBasedTheme, 3600000);
+            
+            // Add periodic random hearts
+            setInterval(() => {
+                if (Math.random() > 0.85) {
+                    createClickHeart(
+                        Math.random() * window.innerWidth,
+                        Math.random() * window.innerHeight
+                    );
+                }
+            }, 5000);
+        });
+
+        // Enhanced handleNo with new features
+        const originalHandleNo = handleNo;
+        handleNo = function() {
+            originalHandleNo();
+            makeButtonMoreElusive();
+            showMotivationalQuote();
+            createSoundEffect('no');
+        };
+
+        // Time-based dynamic messages
+        function getTimeBasedMessage() {
+            const hour = new Date().getHours();
+            const day = new Date().getDay();
+            const weekend = day === 0 || day === 6;
+            
+            if (hour >= 6 && hour < 11) {
+                return weekend ? "Perfect weekend morning for brunch together? 🥞" : "Morning coffee before the day gets busy? ☕";
+            } else if (hour >= 11 && hour < 14) {
+                return "Lunch break adventure? I know this cozy spot! 🥪";
+            } else if (hour >= 14 && hour < 17) {
+                return "Afternoon coffee and people-watching? ☕👥";
+            } else if (hour >= 17 && hour < 20) {
+                return weekend ? "Evening stroll and dinner? 🌅" : "Post-work decompression coffee? ✨";
+            } else {
+                return "Late night coffee and deep conversations? 🌙";
+            }
+        }
+
+        // Personality-based responses
+        const personalityResponses = {
+            playful: [
+                "I see you like games! I'm pretty good at those too 😏",
+                "Playing hard to get? Two can play that game! 😄",
+                "Your persistence in saying no is actually quite impressive! 🎯"
+            ],
+            thoughtful: [
+                "I respect that you're being thoughtful about this 💭",
+                "Take your time - good things are worth waiting for ⏰",
+                "I appreciate someone who doesn't rush into things 🌱"
+            ],
+            adventurous: [
+                "I have a feeling you're more adventurous than you're letting on 🗺️",
+                "Life's an adventure - let's start with coffee! ☕",
+                "Something tells me you're up for trying new things... 🌟"
+            ]
+        };
+
+        // Detect personality based on interaction patterns
+        function getPersonalityType() {
+            if (noClickCount > 8) return 'playful';
+            if (noClickCount > 4) return 'thoughtful';
+            return 'adventurous';
+        }
+
+        // Advanced button physics
+        function addButtonPhysics() {
+            const noBtn = document.getElementById('noBtn');
+            let isBeingChased = false;
+            
+            if (noClickCount > 10) {
+                document.addEventListener('mousemove', (e) => {
+                    if (isBeingChased) return;
+                    
+                    const btnRect = noBtn.getBoundingClientRect();
+                    const btnCenterX = btnRect.left + btnRect.width / 2;
+                    const btnCenterY = btnRect.top + btnRect.height / 2;
+                    
+                    const distance = Math.sqrt(
+                        Math.pow(e.clientX - btnCenterX, 2) + 
+                        Math.pow(e.clientY - btnCenterY, 2)
+                    );
+                    
+                    if (distance < 100) {
+                        isBeingChased = true;
+                        const angle = Math.atan2(btnCenterY - e.clientY, btnCenterX - e.clientX);
+                        const moveDistance = Math.max(50, 120 - distance);
+                        const newX = Math.cos(angle) * moveDistance;
+                        const newY = Math.sin(angle) * moveDistance;
+                        
+                        noBtn.style.transition = 'transform 0.3s ease-out';
+                        noBtn.style.transform = `translate(${newX}px, ${newY}px) scale(${Math.max(0.7, 1 - (noClickCount * 0.04))})`;
+                        
+                        setTimeout(() => {
+                            isBeingChased = false;
+                            if (distance > 150) {
+                                noBtn.style.transform = `scale(${Math.max(0.7, 1 - (noClickCount * 0.04))})`;
+                            }
+                        }, 300);
+                    }
+                });
+            }
+        }
+
+        // Easter eggs and hidden features
+        const easterEggs = {
+            clicks: 0,
+            secretUnlocked: false,
+            
+            checkForSecrets() {
+                if (this.clicks === 7 && !this.secretUnlocked) {
+                    this.secretUnlocked = true;
+                    showMessage("🎉 Secret unlocked! You found the lucky number! That's definitely a good sign! ✨", false, true);
+                    createMiniCelebration();
+                }
+                
+                if (attemptCount === 13) {
+                    showMessage("Lucky number 13! The universe is telling us something... 🌟", false, true);
+                }
+                
+                if (new Date().getMinutes() === new Date().getHours()) {
+                    showMessage("It's " + new Date().getHours() + ":" + String(new Date().getMinutes()).padStart(2, '0') + " - a palindrome time! That's got to be lucky! ⏰✨");
+                }
+            }
+        };
+
+        function createMiniCelebration() {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    createClickHeart(
+                        Math.random() * window.innerWidth,
+                        Math.random() * window.innerHeight
+                    );
+                }, i * 80);
+            }
+        }
+
+        // Smart notification system
+        function createNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                right: 25px;
+                background: ${type === 'success' ? 'rgba(76, 175, 80, 0.9)' : 'rgba(255, 182, 193, 0.9)'};
+                color: white;
+                padding: 12px 20px;
+                border-radius: 25px;
+                font-size: 0.9rem;
+                font-weight: 500;
+                backdrop-filter: blur(10px);
+                border: 1px solid ${type === 'success' ? 'rgba(76, 175, 80, 0.3)' : 'rgba(255, 182, 193, 0.3)'};
+                box-shadow: 0 8px 25px ${type === 'success' ? 'rgba(76, 175, 80, 0.3)' : 'rgba(255, 105, 180, 0.3)'};
+                z-index: 1000;
+                transform: translateX(100%);
+                transition: transform 0.3s ease-out;
+                max-width: 250px;
+                text-align: center;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Slide in
+            setTimeout(() => notification.style.transform = 'translateX(0)', 100);
+            
+            // Slide out and remove
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentNode) document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Advanced interaction tracking
+        const interactionTracker = {
+            mouseMovements: 0,
+            totalTimeSpent: 0,
+            startTime: Date.now(),
+            
+            trackMouse() {
+                document.addEventListener('mousemove', () => {
+                    this.mouseMovements++;
+                    
+                    // Easter egg for very active users
+                    if (this.mouseMovements === 200) {
+                        showMessage("Wow, you're really exploring! I love someone who's thorough 🔍✨");
+                    }
+                });
+            },
+            
+            getTimeSpent() {
+                return Math.floor((Date.now() - this.startTime) / 1000);
+            },
+            
+            getEngagementMessage() {
+                const timeSpent = this.getTimeSpent();
+                
+                if (timeSpent > 60 && noClickCount > 5) {
+                    return "You've been here for over a minute... that's got to mean something! 😊⏰";
+                } else if (timeSpent > 120) {
+                    return "Two whole minutes! I'm definitely growing on you 😏💫";
+                } else if (this.mouseMovements > 100) {
+                    return "I can tell you're having fun with this! 🎯✨";
+                }
+                return null;
+            }
+        };
+
+        // Initialize all advanced features
+        function initializeAdvancedFeatures() {
+            applyWeatherTheme();
+            interactionTracker.trackMouse();
+            
+            // Periodic seasonal particles
+            setInterval(createSeasonalParticles, 8000);
+            
+            // Dynamic time updates
+            setInterval(() => {
+                applyWeatherTheme();
+                const engagementMsg = interactionTracker.getEngagementMessage();
+                if (engagementMsg && Math.random() > 0.8) {
+                    setTimeout(() => showMessage(engagementMsg), Math.random() * 5000);
+                }
+            }, 30000);
+            
+            // Show time-based initial message
+            setTimeout(() => {
+                showMessage(getTimeBasedMessage(), false, true);
+            }, 1500);
+            
+            // Progressive features unlock
+            setTimeout(() => {
+                if (noClickCount > 8) addButtonPhysics();
+            }, 2000);
+        }
+
+        // Enhanced event listeners
+        document.addEventListener('click', (e) => {
+            easterEggs.clicks++;
+            easterEggs.checkForSecrets();
+            
+            if (e.target.tagName !== 'BUTTON') {
+                createClickHeart(e.pageX, e.pageY);
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'y' || e.key === 'Y') {
+                e.preventDefault();
+                handleYes();
+            }
+            if (e.key === ' ') {
+                e.preventDefault();
+                createClickHeart(
+                    Math.random() * window.innerWidth,
+                    Math.random() * window.innerHeight
+                );
+            }
+            if (e.key === 'h' || e.key === 'H') {
+                createNotification("💡 Tip: Press Y for Yes, Space for hearts!");
+            }
+        });
+
+        // Enhanced mouse trail with personality
+        let trailTimeout;
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.94) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'trail-sparkle';
+                sparkle.style.left = e.pageX + 'px';
+                sparkle.style.top = e.pageY + 'px';
+                
+                // Personality-based trail colors
+                const personality = getPersonalityType();
+                if (personality === 'playful') {
+                    sparkle.style.background = '#ff69b4';
+                    sparkle.style.boxShadow = '0 0 8px #ff69b4';
+                } else if (personality === 'thoughtful') {
+                    sparkle.style.background = '#dda0dd';
+                    sparkle.style.boxShadow = '0 0 8px #dda0dd';
+                } else {
+                    sparkle.style.background = '#ff1493';
+                    sparkle.style.boxShadow = '0 0 8px #ff1493';
+                }
+                
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    if (sparkle.parentNode) document.body.removeChild(sparkle);
+                }, 2000);
+            }
+        });
+
+        // Final initialization
+        window.addEventListener('load', () => {
+            initializeAdvancedFeatures();
+            
+            // Welcome sequence
+            setTimeout(() => createNotification("Welcome! ✨"), 500);
+            setTimeout(() => {
+                if (noClickCount === 0) {
+                    showMessage("I've been thinking about this perfect little spot... 💭");
+                }
+            }, 2000);
+            
+            // Periodic encouragement for persistent users
+            setInterval(() => {
+                if (noClickCount > 15 && Math.random() > 0.7) {
+                    const personality = getPersonalityType();
+                    const responses = personalityResponses[personality];
+                    showMessage(responses[Math.floor(Math.random() * responses.length)]);
+                }
+            }, 45000);
+        });
+    </script>
+</body>
+</html>
