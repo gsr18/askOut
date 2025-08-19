@@ -1,0 +1,12 @@
+{
+  "name": "askout-app",
+  "version": "1.0.0",
+  "description": "A special question app",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 3000",
+    "start": "python3 -m http.server 3000"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
